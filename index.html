@@ -1,0 +1,697 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>For You, Roro ♡</title>
+<meta name="description" content="A little something made just for you...">
+<meta property="og:title" content="For You, Roro ♡">
+<meta property="og:description" content="A little something made just for you...">
+<meta property="og:type" content="website">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#fbe3e8">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 28C6 21 3 16 3 11a7 7 0 0 1 13-3 7 7 0 0 1 13 3c0 5-3 10-13 17z' fill='%23d9768a'/%3E%3C/svg%3E">
+
+<!-- Web fonts. If they cannot load, elegant system fonts are used instead. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,500&family=Jost:wght@300;400&family=Parisienne&display=swap">
+
+<style>
+  :root {
+    --warm-white: #fff9f7;
+    --blush: #fbe3e8;
+    --baby: #f6c9d3;
+    --rose: #c9627a;
+    --wine: #7d3248;
+    --ink: #5e3443;
+    --serif: "Cormorant Garamond", "Cormorant", Georgia, "Times New Roman", serif;
+    --script: "Parisienne", "Snell Roundhand", "Segoe Script", cursive;
+    --sans: "Jost", "Segoe UI", system-ui, -apple-system, sans-serif;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { background: var(--blush); -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+
+  body {
+    min-height: 100vh;
+    min-height: 100svh;
+    overflow-x: hidden;
+    color: var(--ink);
+    font-family: var(--serif);
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  /* Background wash, fixed on its own layer so scrolling stays smooth */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -2;
+    background:
+      radial-gradient(90% 55% at 50% 0%, var(--warm-white) 0%, transparent 70%),
+      radial-gradient(70% 50% at 0% 70%, #f8cfd9 0%, transparent 70%),
+      radial-gradient(80% 55% at 100% 100%, #f3c1ce 0%, transparent 70%),
+      linear-gradient(175deg, #fdf0f1 0%, var(--blush) 50%, #f9d6de 100%);
+  }
+
+  #sky {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    pointer-events: none;
+  }
+
+  main {
+    width: min(100%, 36rem);
+    margin: 0 auto;
+    padding:
+      calc(env(safe-area-inset-top, 0px) + 1.5rem)
+      1.1rem
+      calc(env(safe-area-inset-bottom, 0px) + 5.75rem);
+    text-align: center;
+  }
+
+  /* ---------- Heading ---------- */
+  h1 {
+    font-family: var(--serif);
+    font-style: italic;
+    font-weight: 500;
+    font-size: clamp(2.5rem, 12vw, 4.25rem);
+    line-height: 1.05;
+    color: var(--wine);
+    text-shadow: 0 2px 22px rgba(255, 255, 255, .95);
+    text-wrap: balance;
+  }
+
+  .subtitle {
+    margin-top: .55rem;
+    font-family: var(--sans);
+    font-weight: 300;
+    font-size: clamp(.95rem, 4vw, 1.1rem);
+    color: #8d4b5f;
+  }
+
+  /* ---------- Letter card (arched like a garden window) ---------- */
+  .letter {
+    position: relative;
+    margin-top: 1.4rem;
+    padding: .8rem .8rem 1rem;
+    background: linear-gradient(180deg, rgba(255, 253, 252, .95), rgba(255, 243, 245, .95));
+    border-radius: 14rem 14rem 2rem 2rem / 9rem 9rem 2rem 2rem;
+    box-shadow:
+      0 1px 2px rgba(125, 50, 72, .08),
+      0 24px 50px -22px rgba(160, 66, 94, .42),
+      0 0 60px rgba(255, 255, 255, .6);
+  }
+
+  /* inner hairline frame, like fine stationery */
+  .letter-inner {
+    padding: 1.1rem 1rem 2.3rem;
+    border: 1px solid rgba(201, 98, 122, .28);
+    border-radius: 13rem 13rem 1.4rem 1.4rem / 8.4rem 8.4rem 1.4rem 1.4rem;
+  }
+
+  .bouquet {
+    position: relative;
+    width: min(76%, 17rem);
+    margin: 0 auto .4rem;
+  }
+
+  .bouquet::before {
+    content: "";
+    position: absolute;
+    inset: -12% 6%;
+    border-radius: 50%;
+    background: radial-gradient(closest-side, rgba(247, 170, 190, .55), transparent);
+    animation: glow 5s ease-in-out infinite;
+  }
+
+  .bouquet svg { position: relative; display: block; width: 100%; height: auto; overflow: visible; }
+
+  .greeting {
+    font-style: italic;
+    font-weight: 600;
+    font-size: clamp(1.7rem, 7.6vw, 2.1rem);
+    color: var(--wine);
+    margin-bottom: .8rem;
+  }
+
+  .body-text {
+    max-width: 25rem;
+    margin: 0 auto;
+    font-weight: 500;
+    font-size: clamp(1.2rem, 5.2vw, 1.36rem);
+    line-height: 1.55;
+  }
+
+  .body-text + .body-text { margin-top: .85rem; }
+
+  .signature {
+    margin-top: 1.25rem;
+    padding-top: .4rem;
+    font-family: var(--script);
+    font-size: clamp(1.4rem, 7.2vw, 2.8rem);
+    line-height: 1.35;
+    white-space: nowrap;
+    color: var(--rose);
+    text-shadow: 0 0 18px rgba(246, 160, 184, .55);
+  }
+
+  .heart { font-family: "Segoe UI Symbol", "Apple Symbols", var(--serif); font-style: normal; }
+
+  /* small rose sprigs resting on the lower corners of the card */
+  .sprig {
+    position: absolute;
+    bottom: -1.9rem;
+    width: 5.4rem;
+    pointer-events: none;
+  }
+  .sprig.left  { left: -.7rem; }
+  .sprig.right { right: -.7rem; transform: scaleX(-1); }
+
+  /* ---------- Music button ---------- */
+  .music {
+    position: fixed;
+    right: calc(env(safe-area-inset-right, 0px) + 1rem);
+    bottom: calc(env(safe-area-inset-bottom, 0px) + 1rem);
+    z-index: 5;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 3.4rem;
+    height: 3.4rem;
+    border: 1px solid rgba(201, 98, 122, .35);
+    border-radius: 50%;
+    background: var(--warm-white);
+    color: var(--rose);
+    box-shadow: 0 10px 24px -10px rgba(125, 50, 72, .5);
+    cursor: pointer;
+    touch-action: manipulation;
+    transition: transform .25s ease, background-color .35s ease, color .35s ease, box-shadow .35s ease;
+  }
+  .music:hover { transform: translateY(-2px); }
+  .music:active { transform: scale(.93); }
+  .music:focus-visible { outline: 3px solid var(--wine); outline-offset: 3px; }
+  .music svg { width: 1.5rem; height: 1.5rem; }
+
+  .music .bars { display: none; align-items: flex-end; gap: 3px; height: 1.2rem; }
+  .music .bars i {
+    width: 3px;
+    height: 100%;
+    border-radius: 3px;
+    background: currentColor;
+    transform-origin: bottom;
+    animation: bar 1.1s ease-in-out infinite;
+  }
+  .music .bars i:nth-child(2) { animation-delay: -.45s; }
+  .music .bars i:nth-child(3) { animation-delay: -.8s; }
+  .music .bars i:nth-child(4) { animation-delay: -.25s; }
+
+  .music.playing { background: var(--rose); color: #fff; }
+  .music.playing .note { display: none; }
+  .music.playing .bars { display: flex; }
+  .music.playing::after {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    border-radius: 50%;
+    border: 2px solid var(--rose);
+    animation: ripple 2.4s ease-out infinite;
+    pointer-events: none;
+  }
+
+  /* ---------- Motion ---------- */
+  h1, .subtitle, .letter, .music { animation: appear 1.3s cubic-bezier(.2, .7, .2, 1) both; }
+  .subtitle { animation-delay: .25s; }
+  .letter   { animation-delay: .5s; }
+  .music    { animation-delay: 1.1s; animation-fill-mode: backwards; }
+
+  @keyframes appear { from { opacity: 0; transform: translateY(14px); } }
+  @keyframes glow   { 0%, 100% { opacity: .45; } 50% { opacity: 1; } }
+  @keyframes bar    { 0%, 100% { transform: scaleY(.3); } 50% { transform: scaleY(1); } }
+  @keyframes ripple { from { opacity: .7; transform: scale(1); } to { opacity: 0; transform: scale(1.55); } }
+
+  @media (min-width: 700px) {
+    main { padding-top: 3rem; }
+    .letter { padding: 1rem 1rem 1.2rem; margin-top: 2rem; }
+    .letter-inner { padding: 1.6rem 2.5rem 1.8rem; }
+    .sprig { width: 8rem; bottom: -2.6rem; }
+    .sprig.left  { left: -3rem; }
+    .sprig.right { right: -3rem; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<canvas id="sky" aria-hidden="true"></canvas>
+
+<main>
+  <h1>For You, Roro <span class="heart">♡</span></h1>
+  <p class="subtitle">A little something made just for you...</p>
+
+  <article class="letter">
+    <div class="letter-inner">
+      <div class="bouquet" aria-hidden="true">
+        <svg id="bouquet" viewBox="0 0 300 170"></svg>
+      </div>
+
+      <!-- THE BIRTHDAY MESSAGE -->
+      <p class="greeting">To my Roro <span class="heart">♡</span></p>
+      <p class="body-text">I hope your new year is filled with beautiful moments, endless happiness, and everything your heart wishes for.</p>
+      <p class="body-text">You deserve all the beautiful things life has to offer.</p>
+      <p class="body-text">Keep being you. <span class="heart">♡</span></p>
+      <p class="signature">Love you, Roro. <span class="heart">♡</span></p>
+    </div>
+
+    <svg class="sprig left" viewBox="0 0 120 110" aria-hidden="true"></svg>
+    <svg class="sprig right" viewBox="0 0 120 110" aria-hidden="true"></svg>
+  </article>
+</main>
+
+<button class="music" type="button" aria-pressed="false" aria-label="Play music">
+  <svg class="note" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M9 18V6l11-2v12"/>
+    <circle cx="6.5" cy="18" r="2.5"/>
+    <circle cx="17.5" cy="16" r="2.5"/>
+  </svg>
+  <span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+</button>
+
+<!--
+  ============================================================
+  ♪  MUSIC FILE PLACEHOLDER  ♪
+  To use your own song, put an MP3 named  music.mp3  in the
+  same folder as this index.html. Nothing else to change.
+  No file? The page plays its own soft piano melody instead.
+  ============================================================
+-->
+<audio id="song" src="music.mp3" loop preload="none"></audio>
+
+<script>
+"use strict";
+
+/* ================================================================
+   1. ROSES  (drawn with SVG, so there are no images to break)
+   ================================================================ */
+(function drawFlowers() {
+  const PETAL = "M0 0C-30-4-44-32-24-44C-14-50-4-46 0-42C4-46 14-50 24-44C44-32 30-4 0 0Z";
+
+  const TONES = {
+    blush: [["#f3b4c3", "#fbdde3"], ["#eb9aae", "#f8cbd5"], ["#de7d96", "#f4b6c4"], ["#c9627a", "#ea9bae"]],
+    deep:  [["#e48ca2", "#f4bcc9"], ["#d6728c", "#eea5b6"], ["#c25a75", "#e48ca2"], ["#a94462", "#d0708a"]],
+    cream: [["#fbe4e4", "#fffaf7"], ["#f7d3d8", "#fef0ee"], ["#efbdc7", "#fbe0e3"], ["#e29fae", "#f5cbd2"]]
+  };
+
+  let gradients = "";
+  for (const [name, layers] of Object.entries(TONES)) {
+    layers.forEach(([inner, outer], i) => {
+      gradients += `<radialGradient id="${name}${i}" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="48">
+        <stop offset=".15" stop-color="${inner}"/><stop offset="1" stop-color="${outer}"/></radialGradient>`;
+    });
+  }
+  gradients += `<linearGradient id="leaf" x1="0" x2="1">
+    <stop offset="0" stop-color="#8ea58c"/><stop offset="1" stop-color="#c3d1bb"/></linearGradient>`;
+
+  // A hidden SVG holds the shared colours for every flower on the page.
+  document.body.insertAdjacentHTML("afterbegin",
+    `<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>${gradients}</defs></svg>`);
+
+  function rose(x, y, size, tone, turn = 0) {
+    const layers = [[5, 1, 0], [5, .78, 36], [5, .57, 8], [3, .38, 50]];
+    let petals = "";
+    layers.forEach(([count, scale, offset], i) => {
+      for (let p = 0; p < count; p++) {
+        petals += `<path d="${PETAL}" transform="rotate(${offset + p * 360 / count}) scale(${scale})"
+          fill="url(#${tone}${i})" stroke="#fff" stroke-opacity=".75" stroke-width="${.9 / scale}"/>`;
+      }
+    });
+    const heart = `<g fill="none" stroke="#8e3553" stroke-opacity=".5" stroke-width="1.3" stroke-linecap="round">
+      <path d="M-7 1C-7-7 6-9 8 0C9 8-3 11-7 5"/><path d="M-2 2C-4-3 4-5 4 1C4 4 0 5-1 3"/></g>`;
+    return `<g transform="translate(${x} ${y}) rotate(${turn}) scale(${size / 100})">${petals}${heart}</g>`;
+  }
+
+  function leaf(x, y, length, turn) {
+    return `<g transform="translate(${x} ${y}) rotate(${turn}) scale(${length / 60})">
+      <path d="M0 0C14-20 42-20 60 0C42 18 14 18 0 0Z" fill="url(#leaf)"/>
+      <path d="M2 0Q30-3 52 0" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="1"/></g>`;
+  }
+
+  function stem(d) {
+    return `<path d="${d}" fill="none" stroke="#9db09a" stroke-width="1.4" stroke-linecap="round"/>`;
+  }
+
+  function bud(x, y, size, turn) {
+    return `<g transform="translate(${x} ${y}) rotate(${turn}) scale(${size / 20})">
+      <path d="M0 9C-10 5-8-8 0-12C8-8 10 5 0 9Z" fill="#e48ca2"/>
+      <path d="M0 9C-9 6-8-3-5-6C-3 2 3 4 0 9ZM0 9C9 6 8-3 5-6C3 2-3 4 0 9Z" fill="#9db09a"/></g>`;
+  }
+
+  document.getElementById("bouquet").innerHTML = [
+    stem("M112 105C75 108 45 92 22 66"),
+    stem("M188 105C225 108 255 92 278 66"),
+    stem("M70 100C55 118 40 122 24 122"),
+    stem("M230 100C245 118 260 122 276 122"),
+    bud(22, 64, 22, -42), bud(278, 64, 22, 42), bud(22, 122, 17, -90), bud(278, 122, 17, 90),
+    leaf(108, 92, 62, 207), leaf(192, 92, 62, -27),
+    leaf(108, 108, 58, 158), leaf(192, 108, 58, 22),
+    leaf(135, 70, 46, 248), leaf(165, 70, 46, 292),
+    leaf(130, 120, 40, 112), leaf(170, 120, 40, 68),
+    rose(92, 98, 72, "cream", -15),
+    rose(208, 98, 72, "cream", 25),
+    rose(58, 92, 34, "deep", 10),
+    rose(242, 92, 34, "deep", -20),
+    rose(150, 85, 112, "blush", 0),
+    rose(120, 132, 40, "deep", 30),
+    rose(180, 132, 40, "deep", -35)
+  ].join("");
+
+  const sprig = [
+    stem("M45 70C70 78 92 76 112 66"),
+    stem("M40 62C35 42 40 26 52 12"),
+    bud(112, 66, 20, 65), bud(53, 11, 20, 30),
+    leaf(48, 70, 46, 12), leaf(36, 56, 42, -68), leaf(44, 68, 38, -22),
+    rose(40, 68, 70, "blush", 18),
+    rose(72, 86, 36, "cream", -10)
+  ].join("");
+  document.querySelectorAll(".sprig").forEach(el => { el.innerHTML = sprig; });
+})();
+
+/* ================================================================
+   2. FLOATING HEARTS, FALLING PETALS AND SPARKLES  (one canvas)
+   ================================================================ */
+(function sky() {
+  const canvas = document.getElementById("sky");
+  const ctx = canvas.getContext("2d");
+  const calm = window.matchMedia("(prefers-reduced-motion: reduce)");
+  let width = 0, height = 0;
+  let hearts = [], petals = [], sparkles = [], bursts = [];
+  let frame = 0, last = 0, nextSparkle = 0;
+
+  const random = (min, max) => min + Math.random() * (max - min);
+
+  // Each shape is painted once, then re-used. This keeps phones smooth.
+  function sprite(paint) {
+    const c = document.createElement("canvas");
+    c.width = c.height = 64;
+    const g = c.getContext("2d");
+    g.translate(32, 32);
+    paint(g);
+    return c;
+  }
+
+  function heartShape(colour) {
+    return sprite(g => {
+      g.beginPath();
+      g.moveTo(0, 24);
+      g.bezierCurveTo(-46, -4, -20, -38, 0, -12);
+      g.bezierCurveTo(20, -38, 46, -4, 0, 24);
+      g.fillStyle = colour;
+      g.fill();
+    });
+  }
+
+  function petalShape(from, to) {
+    return sprite(g => {
+      const fill = g.createLinearGradient(0, -30, 0, 30);
+      fill.addColorStop(0, from);
+      fill.addColorStop(1, to);
+      g.beginPath();
+      g.moveTo(0, 30);
+      g.bezierCurveTo(-36, 10, -30, -34, -6, -26);
+      g.quadraticCurveTo(0, -22, 6, -28);
+      g.bezierCurveTo(32, -34, 34, 10, 0, 30);
+      g.fillStyle = fill;
+      g.fill();
+    });
+  }
+
+  const heartSprites = [heartShape("#ee9db0"), heartShape("#f7b9c6"), heartShape("#d9768a")];
+  const petalSprites = [petalShape("#f9c9d3", "#e48ca2"), petalShape("#fde3e7", "#f0a6b7")];
+
+  const sparkleSprite = sprite(g => {
+    const halo = g.createRadialGradient(0, 0, 0, 0, 0, 30);
+    halo.addColorStop(0, "rgba(255,255,255,.95)");
+    halo.addColorStop(.3, "rgba(255,190,208,.4)");
+    halo.addColorStop(1, "rgba(255,190,208,0)");
+    g.fillStyle = halo;
+    g.fillRect(-32, -32, 64, 64);
+    g.beginPath();
+    g.moveTo(0, -30);
+    g.quadraticCurveTo(2, -2, 30, 0);
+    g.quadraticCurveTo(2, 2, 0, 30);
+    g.quadraticCurveTo(-2, 2, -30, 0);
+    g.quadraticCurveTo(-2, -2, 0, -30);
+    g.fillStyle = "#fff";
+    g.fill();
+  });
+
+  const newHeart = anywhere => ({
+    img: heartSprites[Math.floor(random(0, 3))],
+    x: random(0, width), y: anywhere ? random(0, height) : height + 30,
+    size: random(10, 24), speed: random(10, 24),
+    phase: random(0, 6.28), alpha: random(.25, .6)
+  });
+
+  const newPetal = anywhere => ({
+    img: petalSprites[Math.floor(random(0, 2))],
+    x: random(0, width), y: anywhere ? random(-height * .2, height) : -30,
+    size: random(12, 22), speed: random(20, 40), drift: random(-6, 12),
+    phase: random(0, 6.28), spin: random(-.9, .9), alpha: random(.55, .9)
+  });
+
+  function resize() {
+    const ratio = Math.min(window.devicePixelRatio || 1, 2);
+    const widthChanged = width !== canvas.clientWidth;
+    width = canvas.clientWidth;
+    height = canvas.clientHeight;
+    canvas.width = width * ratio;
+    canvas.height = height * ratio;
+    ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+    // Phone toolbars change only the height, so keep the particles in that case.
+    if (widthChanged) {
+      const big = width > 700;
+      hearts = Array.from({ length: big ? 22 : 11 }, () => newHeart(true));
+      petals = Array.from({ length: big ? 24 : 11 }, () => newPetal(true));
+    }
+  }
+
+  function draw(img, x, y, size, alpha, angle = 0, squash = 1) {
+    ctx.save();
+    ctx.globalAlpha = alpha;
+    ctx.translate(x, y);
+    ctx.rotate(angle);
+    ctx.scale(squash, 1);
+    ctx.drawImage(img, -size / 2, -size / 2, size, size);
+    ctx.restore();
+  }
+
+  function tick(now) {
+    const dt = Math.min((now - last) / 1000, .05);
+    const t = now / 1000;
+    last = now;
+    ctx.clearRect(0, 0, width, height);
+
+    hearts.forEach((h, i) => {
+      h.y -= h.speed * dt;
+      draw(h.img, h.x + Math.sin(t * .6 + h.phase) * 14, h.y, h.size, h.alpha);
+      if (h.y < -30) hearts[i] = newHeart(false);
+    });
+
+    petals.forEach((p, i) => {
+      p.y += p.speed * dt;
+      p.x += p.drift * dt;
+      draw(p.img, p.x + Math.sin(t * .9 + p.phase) * 24, p.y, p.size, p.alpha,
+           p.phase + t * p.spin, .35 + .65 * Math.abs(Math.cos(t * .8 + p.phase)));
+      if (p.y > height + 30) petals[i] = newPetal(false);
+    });
+
+    if (t > nextSparkle) {
+      // Mostly near the side edges, away from the words.
+      const edge = Math.random() < .5 ? random(.03, .18) : random(.82, .97);
+      sparkles.push({ x: width * edge, y: random(20, height - 20), size: random(14, 28), age: 0 });
+      nextSparkle = t + random(.5, 1.4);
+    }
+    sparkles = sparkles.filter(s => (s.age += dt) < 1.6);
+    sparkles.forEach(s => {
+      const glow = Math.sin(Math.PI * s.age / 1.6);
+      draw(sparkleSprite, s.x, s.y, s.size * glow, glow, s.age * .5);
+    });
+
+    bursts = bursts.filter(b => (b.age += dt) < 1.5);
+    bursts.forEach(b => {
+      b.x += b.vx * dt;
+      b.y += b.vy * dt;
+      b.vy -= 18 * dt;
+      b.vx *= .97;
+      draw(b.img, b.x, b.y, b.size, 1 - b.age / 1.5);
+    });
+
+    frame = requestAnimationFrame(tick);
+  }
+
+  function start() {
+    cancelAnimationFrame(frame);
+    ctx.clearRect(0, 0, width, height);
+    if (calm.matches || document.hidden) return;
+    last = performance.now();
+    frame = requestAnimationFrame(tick);
+  }
+
+  // A tap anywhere releases a few little hearts.
+  document.addEventListener("click", e => {
+    if (calm.matches || e.clientX === 0 && e.clientY === 0) return;
+    for (let i = 0; i < 6 && bursts.length < 48; i++) {
+      bursts.push({
+        img: heartSprites[i % 3], x: e.clientX, y: e.clientY,
+        vx: random(-70, 70), vy: random(-90, -20), size: random(10, 20), age: 0
+      });
+    }
+  });
+
+  window.addEventListener("resize", resize);
+  document.addEventListener("visibilitychange", start);
+  calm.addEventListener?.("change", start);
+  resize();
+  start();
+})();
+
+/* ================================================================
+   3. MUSIC  (never autoplays; only starts when the button is tapped)
+   Plays music.mp3 if present, otherwise a soft built-in piano.
+   ================================================================ */
+(function music() {
+  const button = document.querySelector(".music");
+  const song = document.getElementById("song");
+  const AudioCtx = window.AudioContext || window.webkitAudioContext;
+  let playing = false;
+  let useFile = true;
+  let ac = null, out = null, timer = 0, step = 0, nextTime = 0;
+
+  // An original, slow waltz. Numbers are MIDI notes (60 = middle C).
+  const BARS = [
+    // [bass, chord notes...], [melody on beat 1, 2, 3]  (0 = rest)
+    [[41, 57, 60, 64], [76,  0, 72]],   // Fmaj7
+    [[40, 55, 59, 64], [71,  0,  0]],   // Em7
+    [[38, 53, 57, 60], [72,  0, 69]],   // Dm7
+    [[43, 53, 59, 62], [71, 74,  0]],   // G7
+    [[36, 55, 59, 64], [76,  0, 79]],   // Cmaj7
+    [[45, 55, 60, 64], [72,  0,  0]],   // Am7
+    [[38, 53, 57, 60], [69, 72, 77]],   // Dm7
+    [[43, 55, 60, 62], [74,  0,  0]]    // Gsus4
+  ];
+  const BEAT = .78;
+
+  function setUpPiano() {
+    if (ac || !AudioCtx) return;
+    ac = new AudioCtx();
+    out = ac.createGain();
+    out.gain.value = 0;
+    out.connect(ac.destination);
+
+    // gentle echo to give the notes a little room
+    const delay = ac.createDelay(1), feedback = ac.createGain(), soften = ac.createBiquadFilter();
+    delay.delayTime.value = BEAT / 2;
+    feedback.gain.value = .32;
+    soften.type = "lowpass";
+    soften.frequency.value = 1800;
+    out.connect(delay);
+    delay.connect(soften);
+    soften.connect(feedback);
+    feedback.connect(delay);
+    soften.connect(ac.destination);
+  }
+
+  function key(midi, when, volume, length) {
+    const freq = 440 * Math.pow(2, (midi - 69) / 12);
+    [[1, 1], [2, .28], [3, .08]].forEach(([harmonic, level]) => {
+      const osc = ac.createOscillator(), env = ac.createGain();
+      osc.frequency.value = freq * harmonic;
+      env.gain.setValueAtTime(0, when);
+      env.gain.linearRampToValueAtTime(volume * level, when + .015);
+      env.gain.exponentialRampToValueAtTime(.0001, when + length / harmonic);
+      osc.connect(env);
+      env.connect(out);
+      osc.start(when);
+      osc.stop(when + length / harmonic + .05);
+    });
+  }
+
+  function schedule() {
+    while (nextTime < ac.currentTime + .4) {
+      const [chord, melody] = BARS[Math.floor(step / 3) % BARS.length];
+      const beat = step % 3;
+      if (beat === 0) key(chord[0], nextTime, .13, 3.6);
+      key(chord[beat + 1], nextTime + .02, .055, 2.4);
+      if (beat > 0) key(chord[beat] + 12, nextTime + BEAT / 2, .03, 1.8);
+      if (melody[beat]) key(melody[beat], nextTime, .12, 3);
+      nextTime += BEAT;
+      step++;
+    }
+  }
+
+  function startPiano() {
+    if (!ac) return;
+    clearInterval(timer);
+    step = 0;
+    nextTime = ac.currentTime + .1;
+    out.gain.cancelScheduledValues(ac.currentTime);
+    out.gain.setValueAtTime(0, ac.currentTime);
+    out.gain.linearRampToValueAtTime(.8, ac.currentTime + .8);
+    schedule();
+    timer = setInterval(schedule, 100);
+  }
+
+  function show(on) {
+    button.classList.toggle("playing", on);
+    button.setAttribute("aria-pressed", String(on));
+    button.setAttribute("aria-label", on ? "Pause music" : "Play music");
+  }
+
+  function fallBack() {
+    if (!useFile) return;
+    useFile = false;
+    if (playing) startPiano();
+  }
+
+  function play() {
+    playing = true;
+    show(true);
+    // Phones only allow sound that is unlocked directly by a tap.
+    if (navigator.audioSession) navigator.audioSession.type = "playback";
+    setUpPiano();
+    ac?.resume();
+    if (!useFile) return startPiano();
+    song.volume = .6;
+    song.play().catch(error => {
+      if (error.name === "NotAllowedError") stop();
+      else if (error.name !== "AbortError") fallBack();
+    });
+  }
+
+  function stop() {
+    playing = false;
+    show(false);
+    song.pause();
+    clearInterval(timer);
+    if (ac) {
+      out.gain.cancelScheduledValues(ac.currentTime);
+      out.gain.setTargetAtTime(0, ac.currentTime, .08);
+    }
+  }
+
+  song.addEventListener("error", fallBack);
+  button.addEventListener("click", () => (playing ? stop() : play()));
+  document.addEventListener("visibilitychange", () => { if (document.hidden && playing) stop(); });
+})();
+</script>
+</body>
+</html>
